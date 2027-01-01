@@ -12,6 +12,10 @@
   <img src="media/demo.gif" alt="Demo GIF" width="800">
 </p>
 
+<p align="center">
+  <a href="#setup-guide"><strong>New here? Start with the step-by-step Setup Guide</strong></a>
+</p>
+
 ##  Disclaimer
 
 This deepfake software is designed to be a productive tool for the AI-generated media industry. It can assist artists in animating custom characters, creating engaging content, and even using models for clothing design.
@@ -132,258 +136,346 @@ In the compact Simple view, open **Preview** or **Live** and move **Face Masking
   <video src="https://github.com/user-attachments/assets/2e9b9b82-fa04-4b70-9f56-b1f68e7672d0" width="450" controls></video>
 </p>
 
-## Installation (Manual)
+## Setup Guide
 
-**Please be aware that the installation requires technical skills and is not for beginners. Consider downloading the quickstart version.**
+You don't need coding experience. Choose your computer, then do every step in order.
 
-<details>
-<summary>Click to see the process</summary>
+| Your computer | Follow |
+| --- | --- |
+| Mac | [Mac: build and install the app](#mac-build-and-install-the-app) |
+| Windows | [Windows](#windows) |
+| Ubuntu Linux | [Ubuntu](#ubuntu) |
 
-### Installation
+### Before you start
 
-This is more likely to work on your computer but will be slower as it utilizes the CPU.
+**You need:**
 
-**1. Set up Your Platform**
+- An internet connection and about 15 GB of free disk space (more for NVIDIA graphics cards)
+- Permission to install software on the computer
+- A clear, front-facing photo of one face, used with that person's consent
+- A webcam, only if you want to use Live mode
 
--   Python (3.14 recommended; 3.11-3.14 supported)
--   pip
--   git
--   [ffmpeg](https://www.youtube.com/watch?v=OlNWCpFdVMA) - ```iex (irm ffmpeg.tc.ht)```
--   [Visual Studio 2022 Build Tools (Windows)](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the **Desktop development with C++** workload (InsightFace may need to compile native extensions; the runtime alone is not enough)
+**How to enter commands:** copy one grey box at a time, paste it into the terminal and press **Enter**. Wait until it finishes before you paste the next one. If a command shows an error, stop and check [Troubleshooting](#troubleshooting).
 
-**2. Clone the Repository**
+**Passwords:** when a terminal asks for your password, nothing appears as you type. That is normal. Type it and press **Enter**.
 
-```bash
-git clone --depth 1 https://github.com/hacksider/Deep-Live-Cam.git
-cd Deep-Live-Cam
-```
+**Models:** these are the AI files that do the face swap. They download automatically (about 900 MB), so you don't need to find them yourself.
 
-**3. Download the Models**
+### Get the project files
 
-1. [gfpgan-1024.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/gfpgan-1024.onnx)
-2. [inswapper\_128\_fp16.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128_fp16.onnx)
+1. At the top of this repository's GitHub page, check that the branch button shows the branch that contains this guide.
+2. Click the green **Code** button, then **Download ZIP**.
+3. Open your Downloads folder and extract the ZIP. On a Mac, double-click it. On Windows, right-click it and choose **Extract All**.
+4. Open the extracted folder until you can see a file named `run.py`. This is the **project folder**. Keep it somewhere permanent, such as your home folder.
 
-Place these files in the "**models**" folder.
+### Mac: build and install the app
 
-**4. Install Dependencies**
+This creates a normal Mac app and a `.dmg` installer. You need **macOS 14 or later**; check under **Apple menu > About This Mac**. That window also shows your chip: "Apple M1" or any later M chip is *Apple Silicon*, and anything that says Intel is *Intel*.
 
-We highly recommend using a `venv` to avoid issues.
+**1. Open Terminal.** Press **Command + Space**, type `Terminal` and press **Enter**.
 
-
-For Windows:
-```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
-For Linux:
-```bash
-# Ensure you use the installed Python 3.14
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-**For macOS:**
-
-Apple Silicon (M1 through M5) requires specific setup:
-
-```bash
-# Install Python 3.14
-brew install python@3.14
-
-# Install tkinter package (required for the GUI)
-brew install python-tk@3.14
-
-# Create and activate virtual environment with Python 3.14
-python3.14 -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-If installing `insightface` on macOS fails with `fatal error: 'cmath' file not found` or another missing C++ standard-library header, repair or install the Xcode Command Line Tools before retrying:
+**2. Install Apple's command line tools.** Click **Install** in the window that appears and wait for it to finish. If it says they are already installed, continue.
 
 ```bash
 xcode-select --install
-xcode-select -p
 ```
 
-If the tools are already installed, select the active developer directory with `sudo xcode-select --switch /Library/Developer/CommandLineTools` (or the path to your full Xcode installation), then recreate the virtual environment and run `pip install -r requirements.txt` again. See [issue #1765](https://github.com/hacksider/Deep-Live-Cam/issues/1765) for the original `cmath` failure.
-
-** In case something goes wrong and you need to reinstall the virtual environment **
+**3. Install [Homebrew](https://brew.sh)**, which installs the other tools.
 
 ```bash
-# Deactivate the virtual environment
-rm -rf venv
-
-# Reinstall the virtual environment
-python -m venv venv
-source venv/bin/activate
-
-# install the dependencies again
-pip install -r requirements.txt
-
-# gfpgan and basicsrs issue fix
-pip install git+https://github.com/xinntao/BasicSR.git@master
-pip uninstall gfpgan -y
-pip install git+https://github.com/TencentARC/GFPGAN.git@master
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-**Run:** If you don't have a GPU, you can run Deep-Live-Cam using `python run.py`. Note that initial execution will download models (~300MB).
+When it finishes, it may show a **Next steps** section. Copy and run the commands listed there, then close Terminal and open it again.
 
-### GPU Acceleration
+**4. Install Python and FFmpeg.**
 
-**CUDA Execution Provider (Nvidia)**
-
-For NVIDIA Ampere and newer GPUs (including GeForce RTX 30, 40 and 50 series), install the CUDA 13.2 Python packages in the same virtual environment after the base requirements. Use an NVIDIA driver that supports CUDA 13.2.
+Apple Silicon:
 
 ```bash
-python -m pip install -r requirements-cuda.txt
-python -m pip check
-python -c "import torch, onnxruntime as ort; print(torch.version.cuda, torch.cuda.get_device_name(0), ort.get_available_providers())"
+brew install python@3.14 ffmpeg
 ```
 
-The check should show `13.2`, your GPU name and `CUDAExecutionProvider`. This pairs PyTorch `2.13.0+cu132` and torchvision `0.28.0+cu132` with ONNX Runtime GPU `1.30.0`. On Windows, the PyTorch wheel supplies the CUDA and cuDNN libraries. If Toolkit 13.2 is installed, the launcher uses `CUDA_PATH_V13_2` for this process only.
-
-For older Turing GPUs, start with the base requirements in a fresh virtual environment and use the CUDA 12.8 packages.
+Intel:
 
 ```bash
-python -m pip install onnxruntime-gpu==1.26.0
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+brew install python@3.13 ffmpeg
 ```
 
-Launch with `run-cuda.bat` on Windows or run the following command.
+**5. Go to the project folder.** Type `cd` and a space, drag the project folder from Finder into the Terminal window, then press **Enter**. To check that you are in the right place, run:
 
 ```bash
-python run.py --execution-provider cuda
+ls run.py
 ```
 
-**CoreML Execution Provider (Apple Silicon)**
+It should print `run.py`. If it says "No such file", repeat this step with the folder that contains `run.py`.
 
-Apple Silicon (M1 through M5) specific installation:
-
-1. Make sure you've completed the macOS setup above using Python 3.14.
-2. No extra install step is needed — `requirements.txt` pulls the official
-   `onnxruntime` build, whose macOS wheels ship the CoreML execution provider.
-   If you previously installed the unmaintained `onnxruntime-silicon` fork,
-   remove it first, as it shadows the real package:
+**6. Build the app.** This downloads several gigabytes and can take a while. Keep Terminal open until you see a line starting with `Done:`.
 
 ```bash
-pip uninstall onnxruntime-silicon
-pip install -r requirements.txt
+bash packaging/macos/build_dmg.sh
 ```
 
-3. Usage:
+**7. Open the installer**, then drag **Deep-Live-Cam** onto **Applications**.
 
 ```bash
-python3.14 run.py --execution-provider coreml
+open dist/Deep-Live-Cam.dmg
 ```
 
-**Important Notes for macOS:**
-- Python 3.11 is the minimum (onnxruntime dropped 3.10); 3.14 is recommended
-- Always run with `python3.14` command not just `python` if you have multiple Python versions installed
-- If you get error about `_tkinter` missing, reinstall the tkinter package: `brew reinstall python-tk@3.14`
-- If you get model loading errors, check that your models are in the correct folder
-- If you encounter conflicts with other Python versions, consider uninstalling them:
-  ```bash
-  # List all installed Python versions
-  brew list | grep python
+**8. Start the app.** Open **Applications** and double-click **Deep-Live-Cam**. The first start can be slow.
 
-  # Uninstall conflicting versions if needed
-  brew uninstall --ignore-dependencies python@3.11
+**9. Allow the camera.** The first time you click **Live**, macOS asks for camera access. Click **Allow**, then click **Live** again.
 
-  # Keep only Python 3.14
-  brew cleanup
-  ```
+Now go to [How to use it](#how-to-use-it).
 
-**CoreML Execution Provider (Apple Legacy)**
+Good to know:
 
-1. Install dependencies:
+- Keep Homebrew's FFmpeg installed, because the app uses it.
+- Build the app on the Mac that will use it. It is not signed by a registered Apple developer, so other Macs will block it at first.
+- Models and settings are stored in `~/Library/Application Support/Deep-Live-Cam`, and face detection models in `~/.insightface`.
+- To update, download the new project files and repeat steps 5 to 8. macOS may ask for camera access again.
+- To uninstall, delete the app from Applications and delete those two folders.
+
+### Windows
+
+These steps are for Windows 10 or 11 and use Python 3.13, which works with every graphics card option below.
+
+**1. Open PowerShell.** Click **Start**, type `PowerShell` and press **Enter**.
+
+**2. Install Python.**
+
+```powershell
+winget install -e --id Python.Python.3.13
+```
+
+**3. Install FFmpeg.**
+
+```powershell
+winget install -e --id Gyan.FFmpeg
+```
+
+**4. Install the C++ build tools.** This is a large download. Click **Yes** if Windows asks for permission.
+
+```powershell
+winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+**5. Restart the computer** so Windows can find the new tools.
+
+**6. Open PowerShell in the project folder.** Open the project folder in File Explorer, click the address bar, type `powershell` and press **Enter**. Then check the tools:
+
+```powershell
+py -3.13 --version
+```
+
+```powershell
+ffmpeg -version
+```
+
+Each should print a version number.
+
+**7. Create a private Python environment** in the project folder.
+
+```powershell
+py -3.13 -m venv venv
+```
+
+**8. Install the app's packages.** This can take several minutes.
+
+```powershell
+venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**9. Start the app.** The first start downloads a 554 MB model before the window appears. The PowerShell window shows the progress.
+
+```powershell
+venv\Scripts\python.exe run.py
+```
+
+Next time, you only need to open PowerShell in the project folder and repeat step 9. For more speed, see [Use your graphics card](#use-your-graphics-card-optional). Otherwise, go to [How to use it](#how-to-use-it).
+
+### Ubuntu
+
+You need **Ubuntu 24.04 or later**, because older versions include a Python version that is too old.
+
+**1. Open Terminal** with **Ctrl + Alt + T**.
+
+**2. Install the required tools.**
 
 ```bash
-pip uninstall onnxruntime onnxruntime-coreml
-pip install onnxruntime-coreml==1.21.0
+sudo apt update
 ```
-
-2. Usage:
 
 ```bash
-python run.py --execution-provider coreml
+sudo apt install -y python3-venv python3-dev build-essential ffmpeg libgl1 libegl1 libglib2.0-0 libxcb-cursor0 libxkbcommon-x11-0
 ```
 
-**DirectML Execution Provider (Windows)**
-
-1. Install dependencies:
+**3. Check the Python version.** It must be between 3.11 and 3.14.
 
 ```bash
-pip uninstall onnxruntime onnxruntime-directml
-pip install onnxruntime-directml==1.21.0
+python3 --version
 ```
 
-2. Usage:
+**4. Go to the project folder.** Type `cd` and a space, drag the project folder into the Terminal window, then press **Enter**. This should print `run.py`:
 
 ```bash
-python run.py --execution-provider dml
+ls run.py
 ```
 
-**OpenVINO™ Execution Provider (Intel)**
-
-1. Install dependencies:
+**5. Create a private Python environment.**
 
 ```bash
-pip uninstall onnxruntime onnxruntime-openvino
-pip install onnxruntime-openvino==1.21.0
+python3 -m venv venv
 ```
 
-**Note:** `onnxruntime-openvino` newer than 1.21.0 must be installed together with `openvino`, and the two versions must correspond one-to-one. The supported pairings are:
-
-| onnxruntime-openvino | OpenVINO |
-| --- | --- |
-| 1.24.1 | 2025.4.1 |
-| 1.23.0 | 2025.3 |
-| 1.22.0 | 2025.1 |
+**6. Install the app's packages.** This can take several minutes.
 
 ```bash
-# Example: onnxruntime-openvino 1.24.1 pairs with OpenVINO 2025.4.1
-pip install openvino==2025.4.1
-pip install onnxruntime-openvino==1.24.1
+venv/bin/python -m pip install -r requirements.txt
 ```
 
-See the [OpenVINO Execution Provider requirements](https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html#requirements) for the full version-mapping details.
-
-2. Usage:
+**7. Start the app.** The first start downloads a 554 MB model before the window appears. The terminal shows the progress.
 
 ```bash
-python run.py --execution-provider openvino
+venv/bin/python run.py
 ```
+
+Next time, you only need steps 4 and 7.
+
+If you use Ubuntu inside Windows (WSL), webcams are not available by default. Use the [Windows](#windows) steps if you want Live mode.
+
+### How to use it
+
+**Photos and videos**
+
+1. Click **Select a face** and choose the face photo.
+2. Choose the target photo or video.
+3. Click **Preview** to check the result.
+4. Click **Start**, choose where to save the result and wait for it to finish.
+
+**Live webcam**
+
+1. Click **Select a face** and choose the face photo.
+2. Choose your camera under **Live Settings**.
+3. Click **Live**. The first time, the face detection models also download (about 340 MB), so wait for the preview to appear.
+4. To stream it, capture the preview window with a program such as [OBS](https://obsproject.com).
+
+Get consent before using a real person's face, and label the results as deepfakes when you share them.
+
+### Use your graphics card (optional)
+
+Macs use Apple's CoreML automatically, so skip this section. On other computers, make sure the app works first, then follow **one** option below. On Ubuntu, replace `venv\Scripts\python.exe` with `venv/bin/python`.
+
+<details>
+<summary><strong>NVIDIA RTX 30, 40 or 50 series</strong></summary>
+
+Install the latest [NVIDIA driver](https://www.nvidia.com/drivers) (it must support CUDA 13.2), restart, then run:
+
+```powershell
+venv\Scripts\python.exe -m pip install -r requirements-cuda.txt
+```
+
+Check that your card is found. This should print `True`:
+
+```powershell
+venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
+```
+
+Start the app with:
+
+```powershell
+venv\Scripts\python.exe run.py --execution-provider cuda
+```
+
 </details>
 
-## Usage
+<details>
+<summary><strong>NVIDIA RTX 20 or GTX 16 series</strong></summary>
 
-**1. Image/Video Mode**
+Install the latest [NVIDIA driver](https://www.nvidia.com/drivers), restart, then run:
 
--   Execute `python run.py`.
--   Choose a source face image and a target image/video.
--   Click "Start".
--   The output will be saved in a directory named after the target video.
+```powershell
+venv\Scripts\python.exe -m pip install onnxruntime-gpu==1.26.0
+```
 
-**2. Webcam Mode**
+```powershell
+venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+```
 
--   Execute `python run.py`.
--   Select a source face image.
--   Click "Live".
--   Wait for the preview to appear (10-30 seconds).
--   Use a screen capture tool like OBS to stream.
--   To change the face, select a new source image.
+Start the app with:
 
-### Troubleshooting: `Camera index out of range`
+```powershell
+venv\Scripts\python.exe run.py --execution-provider cuda
+```
 
-If OpenCV logs `cv::obsensor::getStreamChannelGroup Camera index out of range`, it is reporting that a camera index could not be opened while probing for a webcam. A webcam is not required for **Image/Video Mode**: select a source face image and a target image or video, then click **Start** or **Preview**. Connect or select an available webcam only when using **Webcam Mode** and **Live**.
+</details>
 
-## Download all models in this huggingface link
-- [**Download models here**](https://huggingface.co/hacksider/deep-live-cam/tree/main)
+<details>
+<summary><strong>AMD or other graphics cards on Windows (DirectML)</strong></summary>
+
+This needs Python 3.13 or earlier, as used in the Windows steps.
+
+```powershell
+venv\Scripts\python.exe -m pip uninstall -y onnxruntime onnxruntime-gpu
+```
+
+```powershell
+venv\Scripts\python.exe -m pip install onnxruntime-directml==1.21.0
+```
+
+Start the app with:
+
+```powershell
+venv\Scripts\python.exe run.py --execution-provider dml
+```
+
+</details>
+
+<details>
+<summary><strong>Intel (OpenVINO)</strong></summary>
+
+This needs Python 3.11 to 3.13.
+
+```powershell
+venv\Scripts\python.exe -m pip uninstall -y onnxruntime onnxruntime-gpu
+```
+
+```powershell
+venv\Scripts\python.exe -m pip install onnxruntime-openvino==1.21.0
+```
+
+Start the app with:
+
+```powershell
+venv\Scripts\python.exe run.py --execution-provider openvino
+```
+
+Newer versions of `onnxruntime-openvino` must be installed with the matching `openvino` version. See the [OpenVINO requirements](https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html#requirements).
+
+</details>
+
+### Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| `No such file or directory` for `run.py`, `requirements.txt` or `packaging` | The terminal is in the wrong folder. Go to the folder that contains `run.py`. |
+| `brew: command not found` | Run the **Next steps** commands that Homebrew showed after installing, then reopen Terminal. |
+| `ffmpeg is not installed`, or the Mac app closes straight away | Install FFmpeg using the steps for your computer, then restart the app. |
+| `insightface` fails to install | The C++ tools are missing. Mac: repeat step 2. Windows: repeat step 4 and restart. Ubuntu: repeat step 2. Then repeat the package install or Mac build step. |
+| Mac: `'cmath' file not found` | Run `sudo xcode-select --switch /Library/Developer/CommandLineTools`, then build again. |
+| No window appears on the first start | On Windows and Ubuntu, a model is probably still downloading. Check the progress in the terminal. |
+| A model download fails | Check your internet connection and run the same command again. It continues where it stopped. |
+| A model still won't download | Download [inswapper_128.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128.onnx) yourself and put it in the project's `models` folder. On a Mac, do this before building. |
+| `Failed to start camera` | Close other apps that use the camera, choose another camera and try again. Mac: also check **System Settings > Privacy & Security > Camera**. |
+| `Camera index out of range` | No camera was found at that position. This is harmless if you only use photos and videos. |
+| Turning on the NSFW filter causes an error | The filter needs PyTorch. Windows and Ubuntu: run the package install command with `torch` in place of `-r requirements.txt`. The Mac build does not include it. |
+| The app is slow | Close other programs, choose a lower **Resolution**, or [use your graphics card](#use-your-graphics-card-optional). |
+| Something else is broken on Windows or Ubuntu | Delete only the `venv` folder inside the project folder, then repeat the steps from "Create a private Python environment". |
+| Something else is broken on a Mac | Run the build command again. It starts with a fresh environment each time. |
+
+### All models
+
+Enhancer models download the first time you use them. To download any model yourself, see the [full model list](https://huggingface.co/hacksider/deep-live-cam/tree/main).
 
 ## Command Line Arguments (Unmaintained)
 
