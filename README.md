@@ -1,147 +1,10 @@
-<h1 align="center">Deep-Live-Cam 2.2</h1>
+# Deep-Live-Cam
 
-<p align="center">
-  Real-time face swap and video deepfake with a single click and only a single image.
-</p>
+Swap a face in photos, videos or a live webcam using a single face photo.
 
-<p align="center">
-<a href="https://trendshift.io/repositories/11395" target="_blank"><img src="https://trendshift.io/api/badge/repositories/11395" alt="hacksider%2FDeep-Live-Cam | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-</p>
+This is a modified copy of [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) with a Mac app build and a simpler setup guide. For the feature list, command options and news, see the original project. Please don't report problems with this copy there.
 
-<p align="center">
-  <img src="media/demo.gif" alt="Demo GIF" width="800">
-</p>
-
-<p align="center">
-  <a href="#setup-guide"><strong>New here? Start with the step-by-step Setup Guide</strong></a>
-</p>
-
-> **About this copy:** this is a modified copy of [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) with a Mac app build and a new setup guide. The original developers don't maintain these changes, so please don't report problems with them to the original project.
-
-##  Disclaimer
-
-This deepfake software is designed to be a productive tool for the AI-generated media industry. It can assist artists in animating custom characters, creating engaging content, and even using models for clothing design.
-
-We are aware of the potential for unethical applications and are committed to preventative measures. An optional filter can block images and videos that contain nudity. **It is off by default**, and it does not detect other sensitive material such as violence or war footage. See [Content filter](#content-filter). We will continue to develop this project responsibly, adhering to the law and ethics. We may shut down the project or add watermarks if legally required.
-
-- Ethical Use: Users are expected to use this software responsibly and legally. If using a real person's face, obtain their consent and clearly label any output as a deepfake when sharing online.
-
-- Content Restrictions: Do not use the software to create sexual, graphic or otherwise harmful content. The optional filter does not catch everything, so this is your responsibility.
-
-- Legal Compliance: We adhere to all relevant laws and ethical guidelines. If legally required, we may shut down the project or add watermarks to the output.
-
-- User Responsibility: We are not responsible for end-user actions. Users must ensure their use of the software aligns with ethical standards and legal requirements.
-
-By using this software, you agree to these terms and commit to using it in a manner that respects the rights and dignity of others.
-
-Users are expected to use this software responsibly and legally. If using a real person's face, obtain their consent and clearly label any output as a deepfake when sharing online. We are not responsible for end-user actions.
-
-## Pre-built Deep-Live-Cam 2.9 Ultimate!
-
-**This is a separate product from the original developers.** It is not the version in this repository, and you don't need it to follow the [Setup Guide](#setup-guide).
-
-<p align="center">
-  <a href="https://deeplivecam.net/index.php/quickstart">
-    <img src="https://github.com/user-attachments/assets/fa2cdf79-c933-4b93-844a-b087192261ed" width="100%" alt="Lite / Ultimate Download Banner">
-  </a>
-</p>
-
-<p align="center">
-<a href="https://deeplivecam.net/index.php/plans/nvidia-gpu?plan_id=0&group_id=1">
-  <img src="https://github.com/user-attachments/assets/56b61811-3a1e-4672-9b50-cf7f6e8e6852" width="40" alt="Windows">
-</a>
-  &nbsp;&nbsp;&nbsp;
-<a href="https://deeplivecam.net/index.php/plans/nvidia-gpu?plan_id=0&group_id=2">
-  <img src="https://github.com/user-attachments/assets/6538e3a6-c957-431a-b586-2d6abcf534dc" width="34" alt="Mac Silicon">
-</a>
-  &nbsp;&nbsp;&nbsp;
-<a href="https://deeplivecam.net/index.php/plans/nvidia-gpu?plan_id=0&group_id=3">
-  <img src="https://github.com/user-attachments/assets/ad45142e-426c-4364-a2a9-a512670cc62c" width="40" alt="CPU">
-</a>
-</p>
-
-<p align="center">
-  <strong>Windows • Mac Silicon • CPU • NVIDIA • AMD</strong>
-</p>
-
-<p align="center">
-  Builds optimized for your hardware.
-</p>
-
-<p align="center">
-  <a href="https://deeplivecam.net/index.php/quickstart">
-    <img src="media/Download.png" width="280" alt="Download">
-  </a>
-</p>
-
-> **Ultimate** includes **30+ exclusive features**, performance optimizations, and **priority support** We only have a single official website which is https://deeplivecam.net . Please be careful on where you download other versions of this application aside from that website and the [original GitHub repository](https://github.com/hacksider/Deep-Live-Cam).
-
-Perfect if you want the fastest setup with **zero manual installation**, pre-configured dependencies, and optimized builds for every supported platform.
-
-## TLDR; Live Deepfake in just 3 Clicks
-
-Once the app is [set up](#setup-guide):
-
-![easysteps](https://github.com/user-attachments/assets/af825228-852c-411b-b787-ffd9aac72fc6)
-1. Select a face
-2. Select which camera to use
-3. Press live!
-
-## Features & Uses - Everything is in real-time
-
-### Forehead adjustment
-
-In the compact Simple view, open **Preview** or **Live** and move **Face Masking → Forehead** to the right to keep more of the target's hairline and forehead. At 0% the swap is unchanged. At 100% it fades in at the eyebrows. The setting is saved and also applies to image and video exports.
-
-### Mouth Mask
-
-**Retain your original mouth for accurate movement using Mouth Mask**
-
-<p align="center">
-  <img src="media/ludwig.gif" alt="resizable-gif">
-</p>
-
-### Face Mapping
-
-**Use different faces on multiple subjects simultaneously**
-
-<p align="center">
-  <img src="media/streamers.gif" alt="face_mapping_source">
-</p>
-
-### Your Movie, Your Face
-
-**Watch movies with any face in real-time**
-
-<p align="center">
-  <img src="media/movie.gif" alt="movie">
-</p>
-
-### Live Show
-
-**Run Live shows and performances**
-
-<p align="center">
-  <img src="media/live_show.gif" alt="show">
-</p>
-
-### Memes
-
-**Create Your Most Viral Meme Yet**
-
-<p align="center">
-  <img src="media/meme.gif" alt="show" width="450"> 
-  <br>
-  <sub>Created using Many Faces feature in Deep-Live-Cam</sub>
-</p>
-
-### Omegle
-
-**Example from a random video chat.** Omegle closed in 2023, so it can no longer be used. Tell people when you are using a face swap.
-
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/2e9b9b82-fa04-4b70-9f56-b1f68e7672d0" width="450" controls></video>
-</p>
+**Use it responsibly:** get consent before using a real person's face, and label the results as deepfakes when you share them.
 
 ## Setup Guide
 
@@ -367,8 +230,6 @@ If you use Ubuntu inside Windows (WSL), webcams are not available by default. Us
 3. Click **Live**. The first time, the face detection models also download (about 340 MB), so wait for the preview to appear.
 4. To stream it, capture the preview window with a program such as [OBS](https://obsproject.com).
 
-Get consent before using a real person's face, and label the results as deepfakes when you share them.
-
 ### Use your graphics card (optional)
 
 Macs use Apple's CoreML automatically, so skip this section. On other computers, make sure the app works first, then follow **one** option below. On Ubuntu, replace `venv\Scripts\python.exe` with `venv/bin/python`.
@@ -482,7 +343,10 @@ Newer versions of `onnxruntime-openvino` must be installed with the matching `op
 
 ### Models
 
-**You don't need to download these by hand.** The app gets them from the project's [Hugging Face page](https://huggingface.co/hacksider/deep-live-cam/tree/main), and you don't need an account. This guide replaces the older instructions in `models/instructions.txt`.
+**You don't need to download these by hand.** The app gets them from the project's [Hugging Face page](https://huggingface.co/hacksider/deep-live-cam/tree/main), and you don't need an account.
+
+<details>
+<summary><strong>Model list and manual download</strong></summary>
 
 | Model | What it does | When it downloads |
 | --- | --- | --- |
@@ -502,15 +366,16 @@ Newer versions of `onnxruntime-openvino` must be installed with the matching `op
 
 If you already have `inswapper_128_fp16.onnx`, a smaller version meant mainly for NVIDIA cards, the app can use it instead of `inswapper_128.onnx`. You don't need both.
 
-**License:** the face swap and face detection models come from the InsightFace project, which allows them [for non-commercial research purposes only](https://github.com/deepinsight/insightface?tab=readme-ov-file#license).
+</details>
 
 ### Content filter
 
-The app has an optional filter that refuses images and videos containing nudity.
+The app has an optional nudity filter. It is **off by default** and does not check Live webcam mode.
 
-- It is **off by default**, and there is no button for it in the app.
+<details>
+<summary><strong>How to turn it on</strong></summary>
+
 - It only looks for nudity, and it can make mistakes.
-- It checks photos and videos only. **It does not check Live webcam mode.**
 - It needs PyTorch, which the standard setup and the Mac app do not include.
 
 To use it on Windows, install PyTorch once, then start the app with the filter on. On Ubuntu, replace `venv\Scripts\python.exe` with `venv/bin/python`. If you already installed the NVIDIA packages, skip the first command.
@@ -525,81 +390,11 @@ venv\Scripts\python.exe run.py --nsfw-filter
 
 If you have opened the app before, your saved settings replace this option and the filter stays off. Close the app, delete `switch_states.json` from the project folder, then run the command again. This also resets your other settings.
 
-## Command Line Arguments (Unmaintained)
+</details>
 
-When the app window opens, your saved settings replace any matching options below.
+## Credits and license
 
-```
-options:
-  -h, --help                                               show this help message and exit
-  -s SOURCE_PATH, --source SOURCE_PATH                     select a source image
-  -t TARGET_PATH, --target TARGET_PATH                     select a target image or video
-  -o OUTPUT_PATH, --output OUTPUT_PATH                     select output file or directory
-  --frame-processor FRAME_PROCESSOR [FRAME_PROCESSOR ...]  frame processors (choices: face_swapper, face_enhancer, ...)
-  --keep-fps                                               keep original fps
-  --keep-audio, --no-keep-audio                             keep or omit original audio
-  --keep-frames                                            keep temporary frames
-  --many-faces                                             process every face
-  --nsfw-filter                                            filter NSFW images and videos (needs PyTorch)
-  --map-faces                                              map source target faces
-  --mouth-mask                                             mask the mouth region
-  --video-encoder {libx264,libx265,libvpx-vp9}             adjust output video encoder
-  --video-quality [0-51]                                   adjust output video quality
-  --live-mirror                                            the live camera display as you see it in the front-facing camera frame
-  --live-resizable                                         the live camera frame is resizable
-  --max-memory MAX_MEMORY                                  maximum amount of RAM in GB
-  --execution-provider {cpu} [{cpu} ...]                   available execution provider (choices: cpu, ...)
-  --execution-threads EXECUTION_THREADS                    number of execution threads
-  --det-size {160,320,640}                                 face detection input size
-  -l LANG, --lang LANG                                     language of the app, such as en or es
-  -v, --version                                            show program's version number and exit
-```
+Made by [hacksider](https://github.com/hacksider/Deep-Live-Cam) and [contributors](https://github.com/hacksider/Deep-Live-Cam/graphs/contributors), based on [roop](https://github.com/s0md3v/roop) by s0md3v. It uses [InsightFace](https://github.com/deepinsight/insightface) and [FFmpeg](https://ffmpeg.org/).
 
-Looking for a CLI mode? Using the -s/--source argument will make the run program in cli mode.
-
-## Press
-
- - [**Ars Technica**](https://arstechnica.com/information-technology/2024/08/new-ai-tool-enables-real-time-face-swapping-on-webcams-raising-fraud-concerns/) - *"Deep-Live-Cam goes viral, allowing anyone to become a digital doppelganger"*
- - [**Yahoo!**](https://www.yahoo.com/tech/ok-viral-ai-live-stream-080041056.html) - *"OK, this viral AI live stream software is truly terrifying"*
- - [**CNN Brasil**](https://www.cnnbrasil.com.br/tecnologia/ia-consegue-clonar-rostos-na-webcam-entenda-funcionamento/) - *"AI can clone faces on webcam; understand how it works"*
- - [**Bloomberg Technoz**](https://www.bloombergtechnoz.com/detail-news/71032/kenalan-dengan-teknologi-deep-live-cam-bisa-jadi-alat-menipu) - *"Get to know Deep Live Cam technology, it can be used as a tool for deception."*
- - [**TrendMicro**](https://www.trendmicro.com/vinfo/gb/security/news/cyber-attacks/ai-vs-ai-deepfakes-and-ekyc) - *"AI vs AI: DeepFakes and eKYC"*
- - [**PetaPixel**](https://petapixel.com/2024/08/14/deep-live-cam-deepfake-ai-tool-lets-you-become-anyone-in-a-video-call-with-single-photo-mark-zuckerberg-jd-vance-elon-musk/) - *"Deepfake AI Tool Lets You Become Anyone in a Video Call With Single Photo"*
- - [**SomeOrdinaryGamers**](https://www.youtube.com/watch?time_continue=1074&v=py4Tc-Y8BcY) - *"That's Crazy, Oh God. That's Fucking Freaky Dude... That's So Wild Dude"*
- - [**IShowSpeed**](https://www.youtube.com/live/mFsCe7AIxq8?feature=shared&t=2686) - *"Alright look look look, now look chat, we can do any face we want to look like chat"*
- - [**TechLinked (Linus Tech Tips)**](https://www.youtube.com/watch?v=wnCghLjqv3s&t=551s) - *"They do a pretty good job matching poses, expression and even the lighting"*
- - [**IShowSpeed**](https://youtu.be/JbUPRmXRUtE?t=3964) - *"What the F***! Why do I look like Vinny Jr? I look exactly like Vinny Jr!? No, this shit is crazy! Bro This is F*** Crazy!"*
-
-
-## Credits
-
--   [ffmpeg](https://ffmpeg.org/): for making video-related operations easy
--   [Henry](https://github.com/henryruhs): One of the major contributor in this repo
--   [deepinsight](https://github.com/deepinsight): for their [insightface](https://github.com/deepinsight/insightface) project which provided a well-made library and models. Please be reminded that the [use of the model is for non-commercial research purposes only](https://github.com/deepinsight/insightface?tab=readme-ov-file#license).
--   [havok2-htwo](https://github.com/havok2-htwo): for sharing the code for webcam
--   [GosuDRM](https://github.com/GosuDRM): for the open version of roop
--   [pereiraroland26](https://github.com/pereiraroland26): Multiple faces support
--   [vic4key](https://github.com/vic4key): For supporting/contributing to this project
--   [kier007](https://github.com/kier007): for improving the user experience
--   [qitianai](https://github.com/qitianai): for multi-lingual support
--   [laurigates](https://github.com/laurigates): Decoupling stuffs to make everything faster!
--   [maxwbuckley](https://github.com/maxwbuckley): For making the effort to optimize this for mac!
--   and [all developers](https://github.com/hacksider/Deep-Live-Cam/graphs/contributors) behind libraries used in this project.
--   Footnote: Please be informed that the base author of the code is [s0md3v](https://github.com/s0md3v/roop)
--   All the wonderful users who helped make this project go viral by starring the repo ❤️
-
-[![Stargazers](https://reporoster.com/stars/hacksider/Deep-Live-Cam)](https://github.com/hacksider/Deep-Live-Cam/stargazers)
-
-## Contributions
-
-![Alt](https://repobeats.axiom.co/api/embed/fec8e29c45dfdb9c5916f3a7830e1249308d20e1.svg "Repobeats analytics image")
-
-## Stars to the Moon 🚀
-
-<a href="https://star-history.com/#hacksider/deep-live-cam&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=hacksider/deep-live-cam&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=hacksider/deep-live-cam&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=hacksider/deep-live-cam&type=Date" />
- </picture>
-</a>
+- **Code:** [GNU AGPL v3](LICENSE).
+- **Models:** the InsightFace face swap and face detection models are [for non-commercial research purposes only](https://github.com/deepinsight/insightface?tab=readme-ov-file#license).
