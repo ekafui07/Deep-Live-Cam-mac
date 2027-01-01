@@ -7,6 +7,13 @@ import sys
 project_root = os.path.dirname(os.path.abspath(__file__))
 os.environ["PATH"] = project_root + os.pathsep + os.environ.get("PATH", "")
 
+# Apps opened from Finder do not inherit the shell's PATH, so the bundled macOS
+# app has to be told where Homebrew installs ffmpeg/ffprobe.
+if sys.platform == "darwin" and getattr(sys, "frozen", False):
+    os.environ["PATH"] += os.pathsep + os.pathsep.join(
+        ("/opt/homebrew/bin", "/usr/local/bin")
+    )
+
 # On Windows, register NVIDIA CUDA DLL directories so onnxruntime-gpu can
 # find cuDNN/cublas. Python 3.8+ ignores PATH for extension-module native deps —
 # os.add_dll_directory() is required. Also keep PATH for child processes/ffmpeg.

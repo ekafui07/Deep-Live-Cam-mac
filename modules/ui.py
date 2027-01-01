@@ -70,6 +70,7 @@ from modules.face_analyser import (
 from modules.gettext import LanguageManager
 from modules.gpu_processing import gpu_cvt_color, gpu_flip, gpu_resize
 from modules.live_face_tracker import LiveFaceTracker
+from modules.paths import SETTINGS_PATH
 from modules.processors.frame.core import get_frame_processors_modules
 from modules.utilities import (
     has_image_extension,
@@ -314,7 +315,7 @@ def save_switch_states():
         "det_size": modules.globals.det_size,
     }
     try:
-        with open("switch_states.json", "w") as f:
+        with open(SETTINGS_PATH, "w") as f:
             json.dump(state, f)
     except OSError:
         pass
@@ -322,7 +323,7 @@ def save_switch_states():
 
 def load_switch_states():
     try:
-        with open("switch_states.json", "r") as f:
+        with open(SETTINGS_PATH, "r") as f:
             state = json.load(f)
         modules.globals.keep_fps = state.get("keep_fps", True)
         modules.globals.keep_audio = state.get("keep_audio", True)

@@ -15,6 +15,7 @@ from modules.core import update_status
 from modules.face_analyser import get_many_faces
 from modules.processors.frame._face_blend import paste_face
 from modules.processors.frame._onnx_enhancer import _get_face_affine
+from modules.paths import MODELS_DIR
 from modules.typing import Face, Frame
 from modules.utilities import (
     is_image,
@@ -27,10 +28,7 @@ THREAD_LOCK = threading.Lock()
 NAME = "DLC.FACE-ENHANCER"
 MODEL_FILE = "gfpgan-1024.onnx"
 
-abs_dir = os.path.dirname(os.path.abspath(__file__))
-models_dir = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(abs_dir))), "models"
-)
+models_dir = MODELS_DIR
 
 # GFPGAN uses the original FFHQ alignment, independently of GPEN.
 FFHQ_TEMPLATE = np.float32([

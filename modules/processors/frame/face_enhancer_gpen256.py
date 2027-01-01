@@ -9,6 +9,7 @@ import modules.processors.frame.core
 from modules import imread_unicode, imwrite_unicode
 from modules.core import update_status
 from modules.face_analyser import get_one_face
+from modules.paths import MODELS_DIR
 from modules.typing import Frame, Face
 from modules.utilities import (
     is_image,
@@ -28,10 +29,7 @@ MODEL_FILE = "GPEN-BFR-256.onnx"
 ENHANCER = None
 THREAD_LOCK = threading.Lock()
 
-abs_dir = os.path.dirname(os.path.abspath(__file__))
-models_dir = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(abs_dir))), "models"
-)
+models_dir = MODELS_DIR
 
 
 def _obtain_model():

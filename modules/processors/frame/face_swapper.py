@@ -12,6 +12,7 @@ from insightface.utils import face_align
 from modules import imread_unicode, imwrite_unicode
 from modules.core import update_status
 from modules.face_analyser import get_one_face, get_many_faces, default_source_face
+from modules.paths import MODELS_DIR
 from modules.typing import Face, Frame
 from modules.utilities import (
     is_image,
@@ -232,13 +233,10 @@ FRAME_SKIP_COUNTER = 0
 ADAPTIVE_QUALITY = True
 # --- END: Mac M1-M5 Optimizations ---
 
-abs_dir = os.path.dirname(os.path.abspath(__file__))
-models_dir = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(abs_dir))), "models"
-)
+models_dir = MODELS_DIR
 
 def pre_check() -> bool:
-    # Use models_dir instead of abs_dir to save to the correct location
+    # Use models_dir to save to the correct location
     download_directory_path = models_dir
 
     # Make sure the models directory exists, catch permission errors if they occur
