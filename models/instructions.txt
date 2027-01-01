@@ -1,4 +1,6 @@
-just put the models in this folder -
+You do not need to put anything in this folder.
 
-https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128_fp16.onnx?download=true
-https://huggingface.co/hacksider/deep-live-cam/resolve/main/gfpgan-1024.onnx?download=true
+The models download automatically when they are needed.
+
+If a download fails, see the "Models" section in README.md. It has a link to
+each model and explains where to put the file on Windows, Ubuntu and Mac.

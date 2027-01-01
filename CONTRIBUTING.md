@@ -1,5 +1,7 @@
 # Collaboration Guidelines and Codebase Quality Standards
 
+> These guidelines come from the original project, [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam), and apply to contributions made there. The branches named below may not exist in this copy.
+
 To ensure smooth collaboration and maintain the high quality of our codebase, please adhere to the following guidelines:
 
 ## Branching Strategy

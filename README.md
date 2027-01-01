@@ -16,15 +16,17 @@
   <a href="#setup-guide"><strong>New here? Start with the step-by-step Setup Guide</strong></a>
 </p>
 
+> **About this copy:** this is a modified copy of [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) with a Mac app build and a new setup guide. The original developers don't maintain these changes, so please don't report problems with them to the original project.
+
 ##  Disclaimer
 
 This deepfake software is designed to be a productive tool for the AI-generated media industry. It can assist artists in animating custom characters, creating engaging content, and even using models for clothing design.
 
-We are aware of the potential for unethical applications and are committed to preventative measures. A built-in check prevents the program from processing inappropriate media (nudity, graphic content, sensitive material like war footage, etc.). We will continue to develop this project responsibly, adhering to the law and ethics. We may shut down the project or add watermarks if legally required.
+We are aware of the potential for unethical applications and are committed to preventative measures. An optional filter can block images and videos that contain nudity. **It is off by default**, and it does not detect other sensitive material such as violence or war footage. See [Content filter](#content-filter). We will continue to develop this project responsibly, adhering to the law and ethics. We may shut down the project or add watermarks if legally required.
 
 - Ethical Use: Users are expected to use this software responsibly and legally. If using a real person's face, obtain their consent and clearly label any output as a deepfake when sharing online.
 
-- Content Restrictions: The software includes built-in checks to prevent processing inappropriate media, such as nudity, graphic content, or sensitive material.
+- Content Restrictions: Do not use the software to create sexual, graphic or otherwise harmful content. The optional filter does not catch everything, so this is your responsibility.
 
 - Legal Compliance: We adhere to all relevant laws and ethical guidelines. If legally required, we may shut down the project or add watermarks to the output.
 
@@ -35,6 +37,8 @@ By using this software, you agree to these terms and commit to using it in a man
 Users are expected to use this software responsibly and legally. If using a real person's face, obtain their consent and clearly label any output as a deepfake when sharing online. We are not responsible for end-user actions.
 
 ## Pre-built Deep-Live-Cam 2.9 Ultimate!
+
+**This is a separate product from the original developers.** It is not the version in this repository, and you don't need it to follow the [Setup Guide](#setup-guide).
 
 <p align="center">
   <a href="https://deeplivecam.net/index.php/quickstart">
@@ -70,11 +74,14 @@ Users are expected to use this software responsibly and legally. If using a real
   </a>
 </p>
 
-> **Ultimate** includes **30+ exclusive features**, performance optimizations, and **priority support** We only have a single official website which is https://deeplivecam.net . Please be careful on where you download other versions of this application aside from that website and this github repo.
+> **Ultimate** includes **30+ exclusive features**, performance optimizations, and **priority support** We only have a single official website which is https://deeplivecam.net . Please be careful on where you download other versions of this application aside from that website and the [original GitHub repository](https://github.com/hacksider/Deep-Live-Cam).
 
 Perfect if you want the fastest setup with **zero manual installation**, pre-configured dependencies, and optimized builds for every supported platform.
 
 ## TLDR; Live Deepfake in just 3 Clicks
+
+Once the app is [set up](#setup-guide):
+
 ![easysteps](https://github.com/user-attachments/assets/af825228-852c-411b-b787-ffd9aac72fc6)
 1. Select a face
 2. Select which camera to use
@@ -130,7 +137,7 @@ In the compact Simple view, open **Preview** or **Live** and move **Face Masking
 
 ### Omegle
 
-**Surprise people on Omegle**
+**Example from a random video chat.** Omegle closed in 2023, so it can no longer be used. Tell people when you are using a face swap.
 
 <p align="center">
   <video src="https://github.com/user-attachments/assets/2e9b9b82-fa04-4b70-9f56-b1f68e7672d0" width="450" controls></video>
@@ -159,7 +166,7 @@ You don't need coding experience. Choose your computer, then do every step in or
 
 **Passwords:** when a terminal asks for your password, nothing appears as you type. That is normal. Type it and press **Enter**.
 
-**Models:** these are the AI files that do the face swap. They download automatically (about 900 MB), so you don't need to find them yourself.
+**Models:** these are the AI files that do the face swap. They download automatically from Hugging Face (about 900 MB), so you don't need an account or to find them yourself. See [Models](#models) for details.
 
 ### Get the project files
 
@@ -465,19 +472,62 @@ Newer versions of `onnxruntime-openvino` must be installed with the matching `op
 | Mac: `'cmath' file not found` | Run `sudo xcode-select --switch /Library/Developer/CommandLineTools`, then build again. |
 | No window appears on the first start | On Windows and Ubuntu, a model is probably still downloading. Check the progress in the terminal. |
 | A model download fails | Check your internet connection and run the same command again. It continues where it stopped. |
-| A model still won't download | Download [inswapper_128.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128.onnx) yourself and put it in the project's `models` folder. On a Mac, do this before building. |
+| A model still won't download | Download [inswapper_128.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128.onnx) yourself and follow [Models](#models) to put it in the right folder. |
 | `Failed to start camera` | Close other apps that use the camera, choose another camera and try again. Mac: also check **System Settings > Privacy & Security > Camera**. |
 | `Camera index out of range` | No camera was found at that position. This is harmless if you only use photos and videos. |
-| Turning on the NSFW filter causes an error | The filter needs PyTorch. Windows and Ubuntu: run the package install command with `torch` in place of `-r requirements.txt`. The Mac build does not include it. |
+| Using `--nsfw-filter` causes an error | The filter needs PyTorch. See [Content filter](#content-filter). |
 | The app is slow | Close other programs, choose a lower **Resolution**, or [use your graphics card](#use-your-graphics-card-optional). |
 | Something else is broken on Windows or Ubuntu | Delete only the `venv` folder inside the project folder, then repeat the steps from "Create a private Python environment". |
 | Something else is broken on a Mac | Run the build command again. It starts with a fresh environment each time. |
 
-### All models
+### Models
 
-Enhancer models download the first time you use them. To download any model yourself, see the [full model list](https://huggingface.co/hacksider/deep-live-cam/tree/main).
+**You don't need to download these by hand.** The app gets them from the project's [Hugging Face page](https://huggingface.co/hacksider/deep-live-cam/tree/main), and you don't need an account. This guide replaces the older instructions in `models/instructions.txt`.
+
+| Model | What it does | When it downloads |
+| --- | --- | --- |
+| [inswapper_128.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/inswapper_128.onnx) (554 MB) | Swaps the face (required) | Mac: while building the app. Windows and Ubuntu: the first time you start the app. |
+| Face detection, 5 files (about 340 MB) | Finds the faces (required) | Mac: while building the app. Windows and Ubuntu: the first time you process a photo or video, or use Live. |
+| [gfpgan-1024.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/gfpgan-1024.onnx) (366 MB) | Sharpens the face (optional) | The first time you use this enhancer. |
+| [GPEN-BFR-256.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/GPEN-BFR-256.onnx) (76 MB) | Sharpens the face (optional) | The first time you use this enhancer. |
+| [GPEN-BFR-512.onnx](https://huggingface.co/hacksider/deep-live-cam/resolve/main/GPEN-BFR-512.onnx) (284 MB) | Sharpens the face (optional) | The first time you use this enhancer. |
+
+**If a download stops,** run the same command again. It continues where it stopped.
+
+**To add a model yourself,** click its link in the table and move the file to the right folder without renaming it:
+
+- **Windows and Ubuntu:** the `models` folder inside the project folder.
+- **Mac, before building:** the `models` folder inside the project folder. The build copies it for you.
+- **Mac, after building:** in Finder, press **Command + Shift + G**, paste `~/Library/Application Support/Deep-Live-Cam/models` and press **Enter**. Put the file there.
+
+If you already have `inswapper_128_fp16.onnx`, a smaller version meant mainly for NVIDIA cards, the app can use it instead of `inswapper_128.onnx`. You don't need both.
+
+**License:** the face swap and face detection models come from the InsightFace project, which allows them [for non-commercial research purposes only](https://github.com/deepinsight/insightface?tab=readme-ov-file#license).
+
+### Content filter
+
+The app has an optional filter that refuses images and videos containing nudity.
+
+- It is **off by default**, and there is no button for it in the app.
+- It only looks for nudity, and it can make mistakes.
+- It checks photos and videos only. **It does not check Live webcam mode.**
+- It needs PyTorch, which the standard setup and the Mac app do not include.
+
+To use it on Windows, install PyTorch once, then start the app with the filter on. On Ubuntu, replace `venv\Scripts\python.exe` with `venv/bin/python`. If you already installed the NVIDIA packages, skip the first command.
+
+```powershell
+venv\Scripts\python.exe -m pip install torch
+```
+
+```powershell
+venv\Scripts\python.exe run.py --nsfw-filter
+```
+
+If you have opened the app before, your saved settings replace this option and the filter stays off. Close the app, delete `switch_states.json` from the project folder, then run the command again. This also resets your other settings.
 
 ## Command Line Arguments (Unmaintained)
+
+When the app window opens, your saved settings replace any matching options below.
 
 ```
 options:
@@ -490,6 +540,7 @@ options:
   --keep-audio, --no-keep-audio                             keep or omit original audio
   --keep-frames                                            keep temporary frames
   --many-faces                                             process every face
+  --nsfw-filter                                            filter NSFW images and videos (needs PyTorch)
   --map-faces                                              map source target faces
   --mouth-mask                                             mask the mouth region
   --video-encoder {libx264,libx265,libvpx-vp9}             adjust output video encoder
@@ -499,6 +550,8 @@ options:
   --max-memory MAX_MEMORY                                  maximum amount of RAM in GB
   --execution-provider {cpu} [{cpu} ...]                   available execution provider (choices: cpu, ...)
   --execution-threads EXECUTION_THREADS                    number of execution threads
+  --det-size {160,320,640}                                 face detection input size
+  -l LANG, --lang LANG                                     language of the app, such as en or es
   -v, --version                                            show program's version number and exit
 ```
 
